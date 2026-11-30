@@ -98,6 +98,18 @@ def row_with_max_sum(array):
     print(f"Сумма: {max_sum:.6g}")
     show_array([array[best_row]])
 
+def row_with_max_average(array):
+    best_row = 0
+    max_average = sum(array[0]) / len(array[0])
+    for i in range(len(array)):
+        average = sum(array[i]) / len(array[i])
+        if average > max_average:
+            max_average = average
+            best_row = i
+
+    print(f"Номер строки: {best_row + 1}")
+    print(f"Среднее арифметическое: {max_average:.6g}")
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
@@ -128,7 +140,9 @@ def functions_menu(array):
             while input("0. Назад: ") != "0":
                 print("Введите 0.")
         elif choice == "e":
-            print("Функция пока не реализована.")
+            row_with_max_average(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         else:
             print("Нет такого пункта.")
 
