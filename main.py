@@ -51,6 +51,14 @@ def show_array(array):
             print(f"{number:.6g}", end="\t")
         print()
 
+def column_averages(array):
+    for j in range(len(array[0])):
+        total = 0
+        for i in range(len(array)):
+            total += array[i][j]
+        average = total / len(array)
+        print(f"Столбец {j + 1}: {average:.6g}")
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
@@ -65,7 +73,9 @@ def functions_menu(array):
         if choice == "0":
             break
         elif choice == "a":
-            print("Функция пока не реализована.")
+            column_averages(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "b":
             print("Функция пока не реализована.")
         elif choice == "c":
