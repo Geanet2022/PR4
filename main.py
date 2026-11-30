@@ -1,4 +1,17 @@
+def read_size():
+    while True:
+        try:
+            rows = int(input("Количество строк (высота): "))
+            columns = int(input("Количество столбцов (ширина): "))
+            if rows > 0 and columns > 0:
+                return rows, columns
+        except ValueError:
+            pass
+        print("Введите целые положительные числа.")
+
 def main():
+    rows = 0
+    columns = 0
     print("Практическая работа №4. Вариант 22")
 
     while True:
@@ -12,7 +25,8 @@ def main():
         choice = input("Выбор: ")
 
         if choice == "1":
-            print("Пока не реализовано.")
+            rows, columns = read_size()
+            print(f"Размер массива: {rows} x {columns}")
         elif choice == "2":
             print("Пока не реализовано.")
         elif choice == "3":
