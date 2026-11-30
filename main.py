@@ -51,6 +51,32 @@ def show_array(array):
             print(f"{number:.6g}", end="\t")
         print()
 
+def functions_menu(array):
+    while True:
+        print("\nВыполнение функций")
+        print("a. №13. Среднее арифметическое каждого столбца")
+        print("b. №14. Деление на наибольший по модулю элемент")
+        print("c. №18. Перестановка первой и последней строк")
+        print("d. №20. Строка с наибольшей суммой")
+        print("e. №25. Номер строки с максимальным средним")
+        print("0. Назад")
+        choice = input("Выбор: ").lower()
+
+        if choice == "0":
+            break
+        elif choice == "a":
+            print("Функция пока не реализована.")
+        elif choice == "b":
+            print("Функция пока не реализована.")
+        elif choice == "c":
+            print("Функция пока не реализована.")
+        elif choice == "d":
+            print("Функция пока не реализована.")
+        elif choice == "e":
+            print("Функция пока не реализована.")
+        else:
+            print("Нет такого пункта.")
+
 def main():
     rows = 0
     columns = 0
@@ -84,7 +110,10 @@ def main():
             else:
                 print("Сначала создайте массив.")
         elif choice == "4":
-            print("Пока не реализовано.")
+            if array:
+                functions_menu(array)
+            else:
+                print("Сначала создайте массив.")
         elif choice == "5":
             print("Пока не реализовано.")
         elif choice == "0":
