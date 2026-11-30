@@ -85,19 +85,6 @@ def swap_rows(array):
     print("Первая и последняя строки поменялись местами:")
     show_array(array)
 
-def row_with_max_sum(array):
-    best_row = 0
-    max_sum = sum(array[0])
-    for i in range(len(array)):
-        row_sum = sum(array[i])
-        if row_sum > max_sum:
-            max_sum = row_sum
-            best_row = i
-
-    print(f"Номер строки: {best_row + 1}")
-    print(f"Сумма: {max_sum:.6g}")
-    show_array([array[best_row]])
-
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
@@ -124,9 +111,7 @@ def functions_menu(array):
             while input("0. Назад: ") != "0":
                 print("Введите 0.")
         elif choice == "d":
-            row_with_max_sum(array)
-            while input("0. Назад: ") != "0":
-                print("Введите 0.")
+            print("Функция пока не реализована.")
         elif choice == "e":
             print("Функция пока не реализована.")
         else:
