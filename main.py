@@ -1,3 +1,6 @@
+from random import randint
+from math import isfinite
+
 def read_size():
     while True:
         try:
@@ -9,9 +12,43 @@ def read_size():
             pass
         print("Введите целые положительные числа.")
 
+def create_array(rows, columns):
+    while True:
+        print("\n1. Вручную")
+        print("2. Автоматически")
+        print("0. Назад")
+        choice = input("Выбор: ")
+
+        if choice == "0":
+            return None
+
+        if choice == "1" or choice == "2":
+            array = []
+            for i in range(rows):
+                row = []
+                for j in range(columns):
+                    if choice == "1":
+                        while True:
+                            try:
+                                number = float(input(f"array[{i}][{j}] = ").replace(",", "."))
+                                if isfinite(number):
+                                    break
+                            except ValueError:
+                                pass
+                            print("Введите действительное число.")
+                    else:
+                        number = randint(0, 100)
+                    row.append(number)
+                array.append(row)
+            print("Массив создан.")
+            return array
+
+        print("Нет такого пункта.")
+
 def main():
     rows = 0
     columns = 0
+    array = []
     print("Практическая работа №4. Вариант 22")
 
     while True:
@@ -26,9 +63,15 @@ def main():
 
         if choice == "1":
             rows, columns = read_size()
+            array = []
             print(f"Размер массива: {rows} x {columns}")
         elif choice == "2":
-            print("Пока не реализовано.")
+            if rows == 0 or columns == 0:
+                print("Сначала задайте размер массива.")
+            else:
+                new_array = create_array(rows, columns)
+                if new_array is not None:
+                    array = new_array
         elif choice == "3":
             print("Пока не реализовано.")
         elif choice == "4":
