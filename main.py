@@ -80,6 +80,11 @@ def divide_by_max(array):
     print(f"Наибольший по модулю элемент: {biggest:.6g}")
     show_array(new_array)
 
+def swap_rows(array):
+    array[0], array[-1] = array[-1], array[0]
+    print("Первая и последняя строки поменялись местами:")
+    show_array(array)
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
@@ -102,7 +107,9 @@ def functions_menu(array):
             while input("0. Назад: ") != "0":
                 print("Введите 0.")
         elif choice == "c":
-            print("Функция пока не реализована.")
+            swap_rows(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "d":
             print("Функция пока не реализована.")
         elif choice == "e":
